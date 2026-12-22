@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e4a0fcc73dfe0146a55f91076e1fccad48247ecc445de31816c95eae9e070d4e -->
+<!-- phil-dev source-sha256=31634efa31b6ee2f0edb79079fbbccb3dcf8022c331901cce0f24824921a78fd -->
 # Règles
 
 Les règles par défaut suivent les audits SEO de Lighthouse, dans l'ordre du rapport : la réponse, l'en-tête de la page,
@@ -97,6 +97,10 @@ Chaque autre rendu — un autre chemin vers la même page, `/` et `/fr/` pour un
 la même adresse canonique. Un chemin qui en nomme une autre, ou aucune, scinde la page en deux pour les moteurs de
 recherche : le constat nomme le chemin.
 
+Quand l’adresse d’un rendu porte des paramètres, une information dit le sort de chacun dans l’adresse canonique qu’il
+nomme : gardé, un filtre que les moteurs de recherche indexent comme une page à part, ou retiré, une variante qu’ils
+rassemblent sous la page canonique. `filter[]` et `filter[0]` sont un seul paramètre, comme PHP les lit.
+
 ## `indexing`
 
 Les directives d'indexation de chaque rendu disent ce sous quoi la page a été publiée. Les directives sont lues dans
@@ -113,6 +117,17 @@ vise. `noindex` et `none` gardent une page hors de l'index.
 Quand l'application sert la page dans plusieurs vitrines ou canaux, chaque rendu est tenu à ce que l'application dit de
 son canal, par `ChannelIndexing` : un produit non vendu dans une vitrine, un canal tenu à l'écart des moteurs de
 recherche. Un canal que l'application ne nomme pas suit la page.
+
+## `robots-txt`
+
+Ajoutée après `indexing` quand le robots.txt de chaque vitrine ou canal est donné, par `ChannelRobots`
+(`DefaultRules::create(robots: ...)`). Un robot d’exploration tenu à l’écart d’une page par le robots.txt ne la relit
+plus, ni son `noindex`.
+
+| Constat | Gravité |
+|---|---|
+| Une page publiée comme indexable qu’une règle du robots.txt tient à l’écart des robots ; le constat cite la règle et nomme le canal | error |
+| Une page publiée comme non indexable que le robots.txt tient à l’écart : son `noindex` ne peut pas être lu, et des liens peuvent la garder indexée | warning |
 
 ## `hreflang`
 
@@ -146,8 +161,8 @@ navigation à facettes d'y répondre par 404.
 
 | Constat | Gravité |
 |---|---|
-| Un rendu dont l'adresse répète un filtre répond par un succès, un code sous 300 | erreur |
-| Un lien de la page mène à une adresse qui répète un filtre | avertissement |
+| Un rendu dont l'adresse répète un filtre répond par un succès, un code sous 300 | error |
+| Un lien de la page mène à une adresse qui répète un filtre | warning |
 
 Les paramètres sont comparés décodés, `+` et `%20` de même ; `filter[genre][]` et `filter[genre][0]` sont un seul
 paramètre, comme PHP les lit. Une combinaison de filtres qui ne trouve rien devrait aussi répondre 404, ce que le

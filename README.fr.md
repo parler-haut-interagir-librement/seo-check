@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b5ad2ba91ac29050aa6edb5428ec2a13d4d16856b6e4c1824ce42b812fab7ee0 -->
+<!-- phil-dev source-sha256=05858a7d868cdbcfd6cca641e56ab68035ccd26814786397fad02129536ab199 -->
 # phil/seo-check
 
 **Trouvez ce qui tient une page hors des résultats de recherche à sa publication : titre, description, langue, lien
@@ -20,8 +20,8 @@ Lighthouse :
 - des liens que les moteurs de recherche peuvent suivre, avec un texte qui dit où ils mènent, et des images avec un
   `alt` ;
 - aucun lien mort, d'après les statuts que le dernier vérificateur de liens a vus ;
-- avec phil/structured-data, du JSON-LD valide ; avec phil/social-cards, des balises de partage complètes ; avec phil/link-checker, les
-  statuts des liens de son vérificateur.
+- avec phil/structured-data, du JSON-LD valide ; avec phil/social-cards, des balises de partage complètes ; avec
+  phil/link-checker, les statuts des liens de son vérificateur et le robots.txt de chaque vitrine.
 
 Le rapport est une liste, produite en texte, en JSON ou en fragment de HTML pour une administration. Il n'a pas de note
 globale, et il n'arrête jamais une publication : la page est déjà en ligne quand elle est vérifiée. Il ne mesure ni la
@@ -39,6 +39,7 @@ statuts des liens par `LinkStatuses`.
 | `PageCheckFactory` : la page à partir de `PagePublished` et de `RenderedPages`, l'indexation par canal | Implémenté et testé |
 | Les liens morts, par `LinkStatuses` | Implémenté et testé |
 | `Bridge\LinkChecker\LinkCheckerStatuses`, `LinkStatuses` par phil/link-checker | Implémenté et testé |
+| `RobotsTxt`, `ChannelRobots`, `Bridge\LinkChecker\RobotsTxtChannels` : le robots.txt par vitrine | Implémenté et testé |
 | Les règles de `Bridge\` : données structurées, balises de partage | Implémenté et testé |
 | Les moteurs de rendu texte, JSON et HTML ; les messages en anglais et en français | Implémenté et testé |
 

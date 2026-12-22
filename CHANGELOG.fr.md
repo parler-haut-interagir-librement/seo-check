@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d10281292b925130a0e675b33f000cf6ffaf35811903c6bf11c32fedbd7d89b3 -->
+<!-- phil-dev source-sha256=f5f28cfb13cf5ee04b61d6ca696a93dd1e246f06b035f16f2b5a7bcf775919b6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/seo-check` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-22
+
+### Ajouté
+
+- La règle `robots-txt`, parmi les règles par défaut après `indexing` quand le robots.txt de chaque vitrine ou canal
+  est donné par le nouveau port `ChannelRobots` : un rendu indexable qu’une règle du robots.txt tient à l’écart des
+  robots d’exploration est une erreur, dans son canal s’il en a un ; un rendu non indexable mais tenu à l’écart est un
+  avertissement, puisque les robots ne peuvent pas lire son `noindex`. Le pont `Bridge\LinkChecker\RobotsTxtChannels`
+  lit ces fichiers par `phil/link-checker`.
+- La règle `canonical` dit, en information, le sort de chaque paramètre de l’adresse d’un rendu dans l’adresse
+  canonique qu’il nomme : gardé ou retiré.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/structured-data` 0.2, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+- Les dépendances de développement prennent `phil/link-checker` 0.2, la version mineure qui sort avec lui, et aucune
+  plus ancienne.
 
 ## 0.2.0-alpha - 2026-12-18
 

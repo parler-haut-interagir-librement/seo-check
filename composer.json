@@ -33,13 +33,13 @@
         "symfony/translation-contracts": "^3.6"
     },
     "require-dev": {
-        "phil/link-checker": "^0.1@dev",
+        "phil/link-checker": "^0.2@dev",
         "phil/social-cards": "^0.1@dev",
-        "phil/structured-data": "^0.1@dev",
+        "phil/structured-data": "^0.2@dev",
         "phpunit/phpunit": "^13.4"
     },
     "suggest": {
-        "phil/link-checker": "For the broken-links rule, whose link statuses LinkCheckerStatuses reads from its link checker",
+        "phil/link-checker": "For the broken-links rule, whose link statuses LinkCheckerStatuses reads from its link checker, and the robots-txt rule, whose RobotsTxtChannels reads the robots.txt of each channel",
         "phil/social-cards": "For the share-tags rule, which checks the Open Graph and X tags of a page",
         "phil/structured-data": "For the structured-data rule, which validates the JSON-LD of a page"
     },
@@ -57,7 +57,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }
