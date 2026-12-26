@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f5f28cfb13cf5ee04b61d6ca696a93dd1e246f06b035f16f2b5a7bcf775919b6 -->
+<!-- phil-dev source-sha256=b25d18f5195fb6043fcd272eca2b46c2a40282059df52d852a87424fa227e58f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/seo-check` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/link-checker` avant la 0.2.1-alpha, sa dernière version de sécurité, quand il est installé ; les versions
+  antérieures ne sont plus acceptées.
+- Refuse `phil/social-cards` avant la 0.1.4-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.3.0-alpha - 2026-12-22
 

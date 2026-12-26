@@ -6,6 +6,19 @@ All notable changes to `phil/seo-check` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- Refuses `phil/link-checker` before 0.2.1-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+- Refuses `phil/social-cards` before 0.1.4-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+
 ## 0.3.0-alpha - 2026-12-22
 
 ### Added
